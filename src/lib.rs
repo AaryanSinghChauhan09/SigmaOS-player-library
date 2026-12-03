@@ -1,10 +1,10 @@
-// SPDX-License-Identifier: MIT OR Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-player-library — Media playlist / metadata library.
 //!
 //! Provides track indexing, playlist compilation (smart playlists, shuffle, repeat),
 //! metadata search (artist, album, genre), and play-count tracking.
 //!
-//! Inspired by Omarchy's lightweight music library daemon, Hyprland's media keys overlay,
+//! SigmaOS-native component's lightweight music library daemon, Hyprland's media keys overlay,
 //! and Catppuccin Mocha's warm cover-art ambiance.
 //!
 //! Principles: index-accelerated search, zero `unsafe`, pure `std`.
