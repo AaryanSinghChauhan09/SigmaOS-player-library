@@ -57,7 +57,13 @@ pub struct MediaTrack {
 }
 
 impl MediaTrack {
-    pub fn new(id: impl Into<String>, title: impl Into<String>, artist: impl Into<String>, path: impl AsRef<Path>, duration: u32) -> Result<Self, LibraryError> {
+    pub fn new(
+        id: impl Into<String>,
+        title: impl Into<String>,
+        artist: impl Into<String>,
+        path: impl AsRef<Path>,
+        duration: u32,
+    ) -> Result<Self, LibraryError> {
         let title = title.into().trim().to_string();
         if title.is_empty() {
             return Err(LibraryError::EmptyTrackTitle);
@@ -140,30 +146,42 @@ impl MediaLibrary {
     }
 
     pub fn get_track(&self, id: &str) -> Result<&MediaTrack, LibraryError> {
-        self.tracks.get(id).ok_or_else(|| LibraryError::TrackNotFound(id.into()))
+        self.tracks
+            .get(id)
+            .ok_or_else(|| LibraryError::TrackNotFound(id.into()))
     }
 
     pub fn search(&self, query: &str) -> Vec<&MediaTrack> {
         let q = query.trim().to_lowercase();
-        self.tracks.values().filter(|t| {
-            t.title.to_lowercase().contains(&q)
-                || t.artist.to_lowercase().contains(&q)
-                || t.album.to_lowercase().contains(&q)
-                || t.genre.to_lowercase().contains(&q)
-        }).collect()
+        self.tracks
+            .values()
+            .filter(|t| {
+                t.title.to_lowercase().contains(&q)
+                    || t.artist.to_lowercase().contains(&q)
+                    || t.album.to_lowercase().contains(&q)
+                    || t.genre.to_lowercase().contains(&q)
+            })
+            .collect()
     }
 
     pub fn create_playlist(&mut self, name: impl Into<String>) -> &mut Playlist {
         let name = name.into();
-        self.playlists.entry(name.clone()).or_insert_with(|| Playlist::new(name))
+        self.playlists
+            .entry(name.clone())
+            .or_insert_with(|| Playlist::new(name))
     }
 
     pub fn get_playlist(&self, name: &str) -> Result<&Playlist, LibraryError> {
-        self.playlists.get(name).ok_or_else(|| LibraryError::PlaylistNotFound(name.into()))
+        self.playlists
+            .get(name)
+            .ok_or_else(|| LibraryError::PlaylistNotFound(name.into()))
     }
 
     pub fn record_play(&mut self, id: &str) -> Result<u32, LibraryError> {
-        let track = self.tracks.get_mut(id).ok_or_else(|| LibraryError::TrackNotFound(id.into()))?;
+        let track = self
+            .tracks
+            .get_mut(id)
+            .ok_or_else(|| LibraryError::TrackNotFound(id.into()))?;
         track.play_count += 1;
         Ok(track.play_count)
     }
@@ -213,9 +231,16 @@ mod tests {
     fn search_matches_artist_and_title() {
         // Arrange
         let mut lib = MediaLibrary::new();
-        lib.add_track(MediaTrack::new("t1", "Starboy", "The Weeknd", "/m/1.mp3", 230).unwrap()).unwrap();
-        lib.add_track(MediaTrack::new("t2", "Blinding Lights", "The Weeknd", "/m/2.mp3", 200).unwrap()).unwrap();
-        lib.add_track(MediaTrack::new("t3", "Instant Crush", "Daft Punk", "/m/3.mp3", 337).unwrap()).unwrap();
+        lib.add_track(MediaTrack::new("t1", "Starboy", "The Weeknd", "/m/1.mp3", 230).unwrap())
+            .unwrap();
+        lib.add_track(
+            MediaTrack::new("t2", "Blinding Lights", "The Weeknd", "/m/2.mp3", 200).unwrap(),
+        )
+        .unwrap();
+        lib.add_track(
+            MediaTrack::new("t3", "Instant Crush", "Daft Punk", "/m/3.mp3", 337).unwrap(),
+        )
+        .unwrap();
 
         // Act
         let weeknd_hits = lib.search("Weeknd");
@@ -251,7 +276,8 @@ mod tests {
     fn record_play_increments_count() {
         // Arrange
         let mut lib = MediaLibrary::new();
-        lib.add_track(MediaTrack::new("t1", "Song", "Artist", "/m/s.mp3", 180).unwrap()).unwrap();
+        lib.add_track(MediaTrack::new("t1", "Song", "Artist", "/m/s.mp3", 180).unwrap())
+            .unwrap();
 
         // Act
         let c1 = lib.record_play("t1").unwrap();
