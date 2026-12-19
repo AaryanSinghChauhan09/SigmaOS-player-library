@@ -1,6 +1,6 @@
 ---
 name: sigmaos-player-library-maintenance
-description: Maintain SigmaOS-player-library (system): Media playlist / metadata library
+description: "Maintain SigmaOS-player-library (system): Media playlist / metadata library"
 ---
 
 # SigmaOS-player-library Maintenance & Parity Skill
